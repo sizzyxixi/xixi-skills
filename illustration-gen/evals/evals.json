@@ -1,0 +1,47 @@
+{
+  "skill_name": "illustration-gen",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "给卡片按钮上增加一个打包技能的元素",
+      "expected_output": "Skill 应识别出模糊意图，提供3-5个具体画面方案供用户选择，不直接生成图片，不要求用户自己写Prompt",
+      "assertions": [
+        "输出包含至少3个具体画面方案（数字编号列表）",
+        "方案描述具体到画面元素，不只是风格词",
+        "提供了用户可以选择或输入自定义方案的选项",
+        "没有一次性抛出所有问题（用途/比例/风格等）",
+        "没有要求用户自己填写Prompt"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "帮我生成一张官网Hero区的插图，科技感，16:9比例，扁平风格，主题是AI数据分析",
+      "expected_output": "用户已提供了较完整信息，Skill应识别已知信息（官网Hero、16:9、扁平、AI数据分析），仅收集少量缺失信息或直接提供方案后确认即可生成",
+      "assertions": [
+        "识别并利用用户已提供的信息（不重复询问用途、比例、风格）",
+        "提供了具体的画面方案供确认或选择",
+        "最终输出包含英文Prompt（结构清晰，包含质量词）",
+        "Prompt中包含16:9相关构图说明",
+        "Prompt中包含flat/modern flat相关风格词",
+        "Prompt末尾包含 'no text, no watermark, no distortion' 等负面约束词"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "我需要一张App引导页插图，主题是空状态（用户还没有添加任何内容），需要透明背景，9:16竖版",
+      "expected_output": "Skill识别出：App引导页（空状态）、透明背景需求、9:16比例，补充询问风格和氛围后生成Prompt",
+      "assertions": [
+        "识别了空状态页用途",
+        "识别了透明背景需求",
+        "识别了9:16比例",
+        "仅询问尚未提供的信息（风格/氛围）",
+        "最终Prompt中体现透明背景（transparent background）",
+        "最终Prompt中提及empty state或no content相关描述",
+        "Prompt包含适合App引导页的温和、鼓励性氛围描述"
+      ],
+      "files": []
+    }
+  ]
+}
